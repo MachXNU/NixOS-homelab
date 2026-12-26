@@ -15,7 +15,7 @@
   ];
 
   config.nps = {
-    hostIP4Address = "192.168.1.23";
+    hostIP4Address = "192.168.1.29";
     hostUid = 1000;
     storageBaseDir = "${config.home.homeDirectory}/stacks";
     externalStorageBaseDir = "${config.home.homeDirectory}/external";

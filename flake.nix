@@ -49,6 +49,7 @@ outputs = inputs@{ self, nixpkgs, home-manager, ... }:
           {
             home-manager.extraSpecialArgs = {
               nix-podman-stacks = inputs.nix-podman-stacks;
+              inherit hostname;
             };
 
             home-manager.users.admin = import ./home-manager/home.nix;

@@ -1,4 +1,10 @@
-{ config, pkgs, nix-podman-stacks, ... }:
+{
+  config,
+  pkgs,
+  nix-podman-stacks,
+  hostname,
+  ...
+}:
 
 {
   imports = [
@@ -6,6 +12,7 @@
     ./git.nix
     ./ssh.nix
     ./stacks.nix
+    ../hosts/${hostname}/home.nix
   ];
 
   home.stateVersion = "26.11";
