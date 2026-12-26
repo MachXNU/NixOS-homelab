@@ -22,6 +22,13 @@
 
     stacks = {
       homepage.enable = true;
+
+      monitoring = {
+        enable = true;
+        grafana = {
+          oidc.enable = false;
+        };
+      };
     };
   };
 }
