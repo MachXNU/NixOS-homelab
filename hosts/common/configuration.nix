@@ -9,8 +9,16 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
+  # Use systemd-networkd for all host networking.
+  networking.useNetworkd = true;
+  networking.networkmanager.enable = false;
+  systemd.network.enable = true;
+
+  # The host must not route traffic between guest networks.
+  boot.kernel.sysctl = {
+    "net.ipv4.ip_forward" = 0;
+    "net.ipv6.conf.all.forwarding" = 0;
+  };
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_unprivileged_port_start" = 0;
@@ -103,8 +111,7 @@
     3000
   ];
   # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  networking.firewall.enable = true;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
