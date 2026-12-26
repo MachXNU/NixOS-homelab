@@ -1,0 +1,94 @@
+
+{ pkgs, ... }:
+
+{
+  networking.hostName = "firewall";
+
+  networking.useNetworkd = true;
+  systemd.network.enable = true;
+
+  networking.firewall.enable = true;
+  networking.enableIPv6 = false;
+
+  networking.nftables.enable = true;
+
+  boot.kernel.sysctl = {
+    # Enable this in the next stage, together with
+    # the complete nftables forwarding policy.
+    "net.ipv4.ip_forward" = 0;
+    "net.ipv6.conf.all.forwarding" = 0;
+  };
+
+  systemd.network.networks = {
+    # WAN
+    "10-wan" = {
+      matchConfig.MACAddress = "02:00:00:00:01:01";
+
+      networkConfig = {
+        Address = [ "192.168.1.2/24" ];
+        Gateway = "192.168.1.1";
+        DNS = [ "192.168.1.1" ];
+      };
+    };
+
+    # DMZ
+    "20-dmz" = {
+      matchConfig.MACAddress = "02:00:00:00:01:02";
+
+      networkConfig.Address = [
+        "10.20.0.1/24"
+      ];
+    };
+
+    # Internal
+    "30-internal" = {
+      matchConfig.MACAddress = "02:00:00:00:01:03";
+
+      networkConfig.Address = [
+        "10.30.0.1/24"
+      ];
+    };
+
+    # Management
+    "40-mgmt" = {
+      matchConfig.MACAddress = "02:00:00:00:01:04";
+
+      networkConfig.Address = [
+        "10.40.0.1/24"
+      ];
+    };
+
+    # WireGuard transit
+    "50-vpn" = {
+      matchConfig.MACAddress = "02:00:00:00:01:05";
+
+      networkConfig.Address = [
+        "10.50.0.1/29"
+      ];
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    iproute2
+    nftables
+    tcpdump
+  ];
+
+  users.users.root = {
+    password = "root";
+    hashedPassword = null;
+  };
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "yes";
+      PasswordAuthentication = true;
+    };
+  };
+
+  # NixOS release used when
+  # initially deploying this guest.
+  system.stateVersion = "26.11";
+}
+

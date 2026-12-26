@@ -1,0 +1,12 @@
+{
+  microvm.host.enable = true;
+
+  imports = [
+    ../../microvms/firewall/vm-description.nix
+    ../../microvms/firewall/vm-bridges-connections.nix
+  ];
+
+  microvm.autostart = [
+    "firewall"
+  ];
+}

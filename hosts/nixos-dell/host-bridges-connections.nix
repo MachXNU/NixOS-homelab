@@ -1,0 +1,27 @@
+{
+  systemd.network.networks = {
+
+    # Physical NIC joins the uplink bridge.
+    "10-physical" = {
+      matchConfig.Name = "enp2s0";
+      networkConfig.Bridge = "br-uplink";
+    };
+
+    "20-uplink" = {
+      matchConfig.Name = "br-uplink";
+
+      networkConfig = {
+        DHCP = "ipv4";
+      };
+    };
+
+    # Host management connectivity.
+    "50-host-management" = {
+      matchConfig.Name = "br-mgmt";
+
+      networkConfig.Address = [
+        "10.40.0.2/24"
+      ];
+    };
+  };
+}

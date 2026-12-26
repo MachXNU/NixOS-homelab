@@ -14,9 +14,13 @@
       url = "github:Tarow/nix-podman-stacks/v0.21.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-outputs = inputs@{ self, nixpkgs, home-manager, ... }:
+outputs = inputs@{ self, nixpkgs, home-manager, microvm, ... }:
   let
     hostnames = [
       "nixos-asustor"
@@ -39,6 +43,7 @@ outputs = inputs@{ self, nixpkgs, home-manager, ... }:
             # Host-specific imports
             imports = [
               ./hosts/${hostname}/hardware-configuration.nix
+              ./hosts/${hostname}/configuration.nix
               ./hosts/common/configuration.nix
             ];
           })
@@ -54,6 +59,8 @@ outputs = inputs@{ self, nixpkgs, home-manager, ... }:
 
             home-manager.users.admin = import ./home-manager/home.nix;
           }
+
+          microvm.nixosModules.host
         ];
       };
 

@@ -106,12 +106,13 @@
     };
   };
 
-  # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [
-    3000
-  ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  networking.firewall.enable = true;
+  networking = {
+    firewall = {
+      enable = true;
+      allowedTCPPorts = [ 3000 ];
+    };
+    enableIPv6 = false;
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

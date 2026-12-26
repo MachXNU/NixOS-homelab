@@ -1,0 +1,32 @@
+{
+  # Here, we define the bridges that reside on the host
+  # We don't define who connects to them yet
+  # (at least not in this file)
+
+  systemd.network.netdevs = {
+    "10-br-uplink".netdevConfig = {
+      Name = "br-uplink";
+      Kind = "bridge";
+    };
+
+    "20-br-dmz".netdevConfig = {
+      Name = "br-dmz";
+      Kind = "bridge";
+    };
+
+    "30-br-internal".netdevConfig = {
+      Name = "br-internal";
+      Kind = "bridge";
+    };
+
+    "40-br-mgmt".netdevConfig = {
+      Name = "br-mgmt";
+      Kind = "bridge";
+    };
+
+    "50-br-vpn".netdevConfig = {
+      Name = "br-vpn";
+      Kind = "bridge";
+    };
+  };
+}
