@@ -16,42 +16,47 @@
     };
   };
 
-  outputs = { self, nixpkgs, nix-podman-stacks, home-manager, ... }:
-    # We define a hostname here because it's used multiple times
-    let hostname = "nixos-asustor";
-    in {
-      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
+outputs = inputs@{ self, nixpkgs, home-manager, ... }:
+  let
+    hostnames = [
+      "nixos-asustor"
+      "nixos-dell"
+    ];
+
+    mkHost = hostname:
+      nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules =
-          [ ({ pkgs, ... }: {
-              # Enable flakes experimental feature
-              nix = {
-                package = pkgs.nixVersions.latest;
-                extraOptions = ''
-                  experimental-features = nix-command flakes pipe-operators
-                '';
-                registry.nixpkgs.flake = nixpkgs;
-              };
 
-              # Set the hostname
-              networking.hostName = "${hostname}";
+        specialArgs = {
+          inherit inputs;
+        };
 
-              # Import our system configuration
-              imports = [
-                ./hardware-configuration.nix
-                ./configuration.nix
-              ];
-            })
+        modules = [
+          ({ pkgs, ... }: {
+            # Set hostname
+            networking.hostName = hostname;
 
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.extraSpecialArgs = {
-                inherit nix-podman-stacks;
-              };
+            # Host-specific imports
+            imports = [
+              ./hosts/${hostname}/hardware-configuration.nix
+              ./hosts/common/configuration.nix
+            ];
+          })
 
-              home-manager.users.admin = import ./home-manager/home.nix;
-            }
-          ];
+          # Common modules
+          home-manager.nixosModules.home-manager
+
+          {
+            home-manager.extraSpecialArgs = {
+              nix-podman-stacks = inputs.nix-podman-stacks;
+            };
+
+            home-manager.users.admin = import ./home-manager/home.nix;
+          }
+        ];
       };
-    };
+
+  in {
+    nixosConfigurations = nixpkgs.lib.genAttrs hostnames mkHost;
+  };
 }
