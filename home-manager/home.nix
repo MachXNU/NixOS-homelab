@@ -2,6 +2,7 @@
   config,
   pkgs,
   nix-podman-stacks,
+  nvf,
   hostname,
   ...
 }:
@@ -9,8 +10,10 @@
 {
   imports = [
     nix-podman-stacks.homeModules.nps
+    nvf.homeManagerModules.default
     ./git.nix
     ./ssh.nix
+    ./nvf.nix
     ./stacks.nix
     ../hosts/${hostname}/home.nix
   ];

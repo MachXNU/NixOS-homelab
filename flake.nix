@@ -10,6 +10,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix.url = "github:ryantm/agenix";
+    nvf = {
+      url = "github:NotAShelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-podman-stacks = {
       url = "github:Tarow/nix-podman-stacks/v0.21.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -54,6 +58,7 @@ outputs = inputs@{ self, nixpkgs, home-manager, microvm, ... }:
           {
             home-manager.extraSpecialArgs = {
               nix-podman-stacks = inputs.nix-podman-stacks;
+              nvf = inputs.nvf;
               inherit hostname;
             };
 
