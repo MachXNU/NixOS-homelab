@@ -1,8 +1,8 @@
 {
-  config,
   pkgs,
   nix-podman-stacks,
   nvf,
+  agenix,
   hostname,
   ...
 }:
@@ -10,7 +10,8 @@
 {
   imports = [
     nix-podman-stacks.homeModules.nps
-    nvf.homeManagerModules.default
+    nvf.homeModules.default
+    agenix.homeManagerModules.default
     ./git.nix
     ./ssh.nix
     ./nvf.nix
@@ -23,4 +24,8 @@
   home.homeDirectory = "/home/admin";
 
   programs.git.enable = true;
+
+  home.packages = [
+    agenix.packages.${pkgs.system}.default
+  ];
 }

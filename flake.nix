@@ -5,11 +5,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
+    agenix = {
+      url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    agenix.url = "github:ryantm/agenix";
     nvf = {
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,52 +23,62 @@
     };
   };
 
-outputs = inputs@{ self, nixpkgs, home-manager, microvm, ... }:
-  let
-    hostnames = [
-      "nixos-asustor"
-      "nixos-dell"
-    ];
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      microvm,
+      ...
+    }:
+    let
+      hostnames = [
+        "nixos-asustor"
+        "nixos-dell"
+      ];
 
-    mkHost = hostname:
-      nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+      mkHost =
+        hostname:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
 
-        specialArgs = {
-          inherit inputs;
+          specialArgs = {
+            inherit inputs;
+          };
+
+          modules = [
+            ({ pkgs, ... }: {
+              # Set hostname
+              networking.hostName = hostname;
+
+              # Host-specific imports
+              imports = [
+                ./hosts/${hostname}/hardware-configuration.nix
+                ./hosts/${hostname}/configuration.nix
+                ./hosts/common/configuration.nix
+              ];
+            })
+
+            # Common modules
+            home-manager.nixosModules.home-manager
+
+            {
+              home-manager.extraSpecialArgs = {
+                nix-podman-stacks = inputs.nix-podman-stacks;
+                nvf = inputs.nvf;
+                agenix = inputs.agenix;
+                inherit hostname;
+              };
+
+              home-manager.users.admin = import ./home-manager/home.nix;
+            }
+
+            microvm.nixosModules.host
+          ];
         };
 
-        modules = [
-          ({ pkgs, ... }: {
-            # Set hostname
-            networking.hostName = hostname;
-
-            # Host-specific imports
-            imports = [
-              ./hosts/${hostname}/hardware-configuration.nix
-              ./hosts/${hostname}/configuration.nix
-              ./hosts/common/configuration.nix
-            ];
-          })
-
-          # Common modules
-          home-manager.nixosModules.home-manager
-
-          {
-            home-manager.extraSpecialArgs = {
-              nix-podman-stacks = inputs.nix-podman-stacks;
-              nvf = inputs.nvf;
-              inherit hostname;
-            };
-
-            home-manager.users.admin = import ./home-manager/home.nix;
-          }
-
-          microvm.nixosModules.host
-        ];
-      };
-
-  in {
-    nixosConfigurations = nixpkgs.lib.genAttrs hostnames mkHost;
-  };
+    in
+    {
+      nixosConfigurations = nixpkgs.lib.genAttrs hostnames mkHost;
+    };
 }

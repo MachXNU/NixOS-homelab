@@ -2,7 +2,13 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   # Use the systemd-boot EFI boot loader.
@@ -53,11 +59,17 @@
     ];
     linger = true;
     subUidRanges = [
-      { startUid = 100000; count = 65536; }
+      {
+        startUid = 100000;
+        count = 65536;
+      }
     ];
 
     subGidRanges = [
-      { startGid = 100000; count = 65536; }
+      {
+        startGid = 100000;
+        count = 65536;
+      }
     ];
   };
 
@@ -109,7 +121,10 @@
   networking = {
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 3000 ];
+      allowedTCPPorts = [
+        3000
+        17170
+      ];
     };
     enableIPv6 = false;
   };
@@ -147,4 +162,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-
