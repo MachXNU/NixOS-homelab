@@ -22,6 +22,11 @@
           ip saddr 192.168.200.217 \
           ip daddr 10.30.0.20 \
           tcp dport 8123 accept
+
+        iifname "eth6" oifname "eth2" \
+          ip saddr 10.70.0.2 \
+          ip daddr 10.30.0.20 \
+          tcp dport 8123 accept
       }
     '';
   };
@@ -93,6 +98,15 @@
         PoolOffset = 100;
         PoolSize = 100;
       };
+    };
+
+    # Reverse Proxy
+    "70-proxy" = {
+      matchConfig.MACAddress = "02:00:00:00:01:07";
+
+      networkConfig.Address = [
+        "10.70.0.1/30"
+      ];
     };
   };
 

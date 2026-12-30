@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -25,7 +24,7 @@
       matchConfig.MACAddress = "02:00:00:00:02:01";
 
       networkConfig = {
-        Address = [ "10.30.0.1/24" ];
+        Address = [ "10.30.0.10/24" ];
         Gateway = "10.30.0.1";
         DNS = [ "1.1.1.1" ];
       };
@@ -64,4 +63,3 @@
   # initially deploying this guest.
   system.stateVersion = "26.11";
 }
-

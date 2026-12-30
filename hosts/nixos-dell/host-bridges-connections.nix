@@ -34,5 +34,10 @@
       ];
       networkConfig.ConfigureWithoutCarrier = true;
     };
+
+    "70-br-proxy" = {
+      matchConfig.Name = "br-proxy";
+      networkConfig.ConfigureWithoutCarrier = true;
+    };
   };
 }

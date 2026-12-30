@@ -9,10 +9,14 @@
     ../../microvms/internal/vm-bridges-connections.nix
 
     ../../microvms/HomeAssistant/default.nix
+
+    ../../microvms/reverseproxy/vm-description.nix
+    ../../microvms/reverseproxy/vm-bridges-connections.nix
   ];
 
   microvm.autostart = [
     "firewall"
     "internal"
+    "reverseproxy"
   ];
 }

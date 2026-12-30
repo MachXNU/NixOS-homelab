@@ -33,5 +33,10 @@
       Name = "br-iot";
       Kind = "bridge";
     };
+
+    "70-br-proxy".netdevConfig = {
+      Name = "br-proxy";
+      Kind = "bridge";
+    };
   };
 }

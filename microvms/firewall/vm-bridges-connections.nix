@@ -40,5 +40,11 @@
       matchConfig.Name = "vm-fw-iot";
       networkConfig.Bridge = "br-iot";
     };
+
+    # Firewall Reverse Proxy
+    "45-fw-proxy" = {
+      matchConfig.Name = "vm-fw-proxy";
+      networkConfig.Bridge = "br-proxy";
+    };
   };
 }
