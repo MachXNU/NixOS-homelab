@@ -10,11 +10,26 @@
   networking.enableIPv6 = false;
 
   networking.nftables.enable = true;
+  networking.nftables.tables."haos-access" = {
+    family = "inet";
+    content = ''
+      chain forward {
+        type filter hook forward priority filter; policy drop;
+
+        ct state established,related accept
+
+        iifname "eth0" oifname "eth2" \
+          ip saddr 192.168.200.217 \
+          ip daddr 10.30.0.20 \
+          tcp dport 8123 accept
+      }
+    '';
+  };
 
   boot.kernel.sysctl = {
     # Enable this in the next stage, together with
     # the complete nftables forwarding policy.
-    "net.ipv4.ip_forward" = 0;
+    "net.ipv4.ip_forward" = 1;
     "net.ipv6.conf.all.forwarding" = 0;
   };
 
