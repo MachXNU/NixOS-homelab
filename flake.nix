@@ -21,6 +21,7 @@
       url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    haos.url = "github:Kex1016/haos-flake";
   };
 
   outputs =
@@ -29,6 +30,7 @@
       nixpkgs,
       home-manager,
       microvm,
+      haos,
       ...
     }:
     let
@@ -74,6 +76,7 @@
             }
 
             microvm.nixosModules.host
+            haos.nixosModules.default
           ];
         };
 

@@ -7,10 +7,12 @@
 
     ../../microvms/internal/vm-description.nix
     ../../microvms/internal/vm-bridges-connections.nix
+
+    ../../microvms/HomeAssistant/default.nix
   ];
 
   microvm.autostart = [
     "firewall"
-    #"internal"
+    "internal"
   ];
 }

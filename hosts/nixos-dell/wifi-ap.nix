@@ -32,9 +32,4 @@ in
     matchConfig.Name = interface;
     networkConfig.Bridge = "br-iot";
   };
-
-  systemd.network.networks."25-iot-bridge" = {
-    matchConfig.Name = "br-iot";
-    networkConfig.ConfigureWithoutCarrier = true;
-  };
 }

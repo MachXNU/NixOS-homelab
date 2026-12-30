@@ -20,6 +20,11 @@
       networkConfig.Bridge = "br-iot";
     };
 
+    "40-br-internal" = {
+      matchConfig.Name = "br-internal";
+      networkConfig.ConfigureWithoutCarrier = true;
+    };
+
     # Host management connectivity.
     "50-host-management" = {
       matchConfig.Name = "br-mgmt";
@@ -27,6 +32,7 @@
       networkConfig.Address = [
         "10.40.0.2/24"
       ];
+      networkConfig.ConfigureWithoutCarrier = true;
     };
   };
 }
