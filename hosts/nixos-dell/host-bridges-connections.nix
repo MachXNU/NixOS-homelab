@@ -15,6 +15,11 @@
       };
     };
 
+    "30-wifi" = {
+      matchConfig.Name = "wlp3s0";
+      networkConfig.Bridge = "br-iot";
+    };
+
     # Host management connectivity.
     "50-host-management" = {
       matchConfig.Name = "br-mgmt";

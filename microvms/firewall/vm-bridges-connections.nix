@@ -34,5 +34,11 @@
       matchConfig.Name = "vm-fw-vpn";
       networkConfig.Bridge = "br-vpn";
     };
+
+    # Firewall IoT
+    "44-fw-iot" = {
+      matchConfig.Name = "vm-fw-iot";
+      networkConfig.Bridge = "br-iot";
+    };
   };
 }

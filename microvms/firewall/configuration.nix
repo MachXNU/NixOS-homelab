@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -66,6 +65,20 @@
         "10.50.0.1/29"
       ];
     };
+
+    "60-iot" = {
+      matchConfig.MACAddress = "02:00:00:00:01:06";
+
+      networkConfig = {
+        Address = [ "192.168.60.1/24" ];
+        DHCPServer = true;
+      };
+
+      dhcpServerConfig = {
+        PoolOffset = 100;
+        PoolSize = 100;
+      };
+    };
   };
 
   environment.systemPackages = with pkgs; [
@@ -87,8 +100,9 @@
     };
   };
 
+  networking.firewall.interfaces.eth5.allowedUDPPorts = [ 67 ];
+
   # NixOS release used when
   # initially deploying this guest.
   system.stateVersion = "26.11";
 }
-

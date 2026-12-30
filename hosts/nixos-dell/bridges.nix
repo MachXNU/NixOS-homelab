@@ -28,5 +28,10 @@
       Name = "br-vpn";
       Kind = "bridge";
     };
+
+    "60-br-iot".netdevConfig = {
+      Name = "br-iot";
+      Kind = "bridge";
+    };
   };
 }
