@@ -7,7 +7,7 @@
   systemd.network.enable = true;
 
   networking.firewall.enable = true;
-  networking.enableIPv6 = false;
+  networking.enableIPv6 = true;
 
   networking.nftables.enable = true;
   networking.nftables.tables."haos-access" = {
@@ -110,6 +110,7 @@
 
       networkConfig.Address = [
         "10.30.0.1/24"
+        "fdf5:6482:d25d:30::1/64"
       ];
     };
 
@@ -135,7 +136,10 @@
       matchConfig.MACAddress = "02:00:00:00:01:06";
 
       networkConfig = {
-        Address = [ "192.168.60.1/24" ];
+        Address = [
+          "192.168.60.1/24"
+          "fdf5:6482:d25d:60::1/64"
+        ];
         DHCPServer = true;
       };
 
