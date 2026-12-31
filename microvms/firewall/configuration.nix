@@ -18,6 +18,12 @@
 
         ct state established,related accept
 
+        # Home Assistant -> Matter devices on IoT network
+        iifname "eth2" oifname "eth5" \
+          ip6 saddr fdf5:6482:d25d:30::/64 \
+          ip6 daddr fdf5:6482:d25d:60::/64 \
+          meta l4proto { tcp, udp } th dport 5540 accept
+
         # Existing HOME client -> HAOS
         iifname "eth0" oifname "eth2" \
           ip saddr 192.168.200.217 \
@@ -62,6 +68,11 @@
         iifname "eth2" oifname "eth0" \
           ip saddr 10.30.0.20 \
           udp dport 443 accept
+
+        iifname "eth5" oifname "eth2" \
+          ip saddr 192.168.60.0/24 \
+          ip daddr 10.30.0.20 \
+          tcp dport 80 accept
       }
     '';
   };
@@ -77,10 +88,8 @@
   };
 
   boot.kernel.sysctl = {
-    # Enable this in the next stage, together with
-    # the complete nftables forwarding policy.
     "net.ipv4.ip_forward" = 1;
-    "net.ipv6.conf.all.forwarding" = 0;
+    "net.ipv6.conf.all.forwarding" = 1;
   };
 
   systemd.network.networks = {
@@ -108,9 +117,17 @@
     "30-internal" = {
       matchConfig.MACAddress = "02:00:00:00:01:03";
 
-      networkConfig.Address = [
-        "10.30.0.1/24"
-        "fdf5:6482:d25d:30::1/64"
+      networkConfig = {
+        Address = [
+          "10.30.0.1/24"
+          "fdf5:6482:d25d:30::1/64"
+        ];
+        IPv6SendRA = true;
+      };
+      ipv6Prefixes = [
+        {
+          Prefix = "fdf5:6482:d25d:30::/64";
+        }
       ];
     };
 
@@ -141,7 +158,14 @@
           "fdf5:6482:d25d:60::1/64"
         ];
         DHCPServer = true;
+        IPv6SendRA = true;
       };
+
+      ipv6Prefixes = [
+        {
+          Prefix = "fdf5:6482:d25d:60::/64";
+        }
+      ];
 
       dhcpServerConfig = {
         PoolOffset = 100;
@@ -157,6 +181,35 @@
         "10.70.0.1/30"
       ];
     };
+  };
+
+  services.resolved.settings.Resolve.MulticastDNS = "no";
+  services.avahi = {
+    enable = true;
+    openFirewall = false;
+
+    settings = {
+      server = {
+        allow-interfaces = [
+          "eth2"
+          "eth5"
+        ];
+        use-ipv4 = false;
+        use-ipv6 = true;
+      };
+
+      reflector = {
+        enable-reflector = true;
+      };
+    };
+  };
+
+  networking.firewall.interfaces = {
+    eth2.allowedUDPPorts = [ 5353 ];
+    eth5.allowedUDPPorts = [
+      67
+      5353
+    ];
   };
 
   environment.systemPackages = with pkgs; [
@@ -177,8 +230,6 @@
       PasswordAuthentication = true;
     };
   };
-
-  networking.firewall.interfaces.eth5.allowedUDPPorts = [ 67 ];
 
   # NixOS release used when
   # initially deploying this guest.
