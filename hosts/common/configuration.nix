@@ -125,6 +125,10 @@
         3000
         17170
       ];
+      interfaces.br-uplink = {
+        allowedTCPPorts = [ 53 ];
+        allowedUDPPorts = [ 53 ];
+      };
     };
     enableIPv6 = false;
   };

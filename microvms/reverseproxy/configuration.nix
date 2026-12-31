@@ -76,13 +76,13 @@
 
     dynamicConfigOptions.http = {
       routers.homeassistant = {
-        rule = "Host(`ha.home.arpa`)";
+        rule = "Host(`homeassistant.home.arpa`)";
         entryPoints = [ "web" ];
         service = "homeassistant";
       };
 
       services.homeassistant.loadBalancer.servers = [
-        { url = "http://10.30.0.20:8123"; }
+        { url = "http://10.30.0.20:80"; }
       ];
     };
   };

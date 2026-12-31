@@ -22,13 +22,13 @@
         iifname "eth0" oifname "eth2" \
           ip saddr 192.168.200.217 \
           ip daddr 10.30.0.20 \
-          tcp dport 8123 accept
+          tcp dport 80 accept
 
         # Existing reverseproxy -> HAOS
         iifname "eth6" oifname "eth2" \
           ip saddr 10.70.0.2 \
           ip daddr 10.30.0.20 \
-          tcp dport 8123 accept
+          tcp dport 80 accept
 
         # HAOS -> public internet only
         iifname "eth2" oifname "eth0" \

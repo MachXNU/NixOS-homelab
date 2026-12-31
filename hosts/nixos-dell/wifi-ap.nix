@@ -1,7 +1,7 @@
 _:
 
 let
-  ssid = "MyWiFi";
+  ssid = "NixOS IoT";
   interface = "wlp3s0";
 
 in
@@ -21,7 +21,7 @@ in
 
         authentication = {
           mode = "wpa2-sha256";
-          wpaPassword = "change-this-password";
+          wpaPassword = "WCBBB47BuT8dDRdP";
         };
       };
     };
