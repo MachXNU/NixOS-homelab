@@ -18,15 +18,60 @@
 
         ct state established,related accept
 
+        # Existing HOME client -> HAOS
         iifname "eth0" oifname "eth2" \
           ip saddr 192.168.200.217 \
           ip daddr 10.30.0.20 \
           tcp dport 8123 accept
 
+        # Existing reverseproxy -> HAOS
         iifname "eth6" oifname "eth2" \
           ip saddr 10.70.0.2 \
           ip daddr 10.30.0.20 \
           tcp dport 8123 accept
+
+        # HAOS -> public internet only
+        iifname "eth2" oifname "eth0" \
+          ip saddr 10.30.0.20 \
+          ip daddr {
+            0.0.0.0/8,
+            10.0.0.0/8,
+            100.64.0.0/10,
+            127.0.0.0/8,
+            169.254.0.0/16,
+            172.16.0.0/12,
+            192.0.0.0/24,
+            192.0.2.0/24,
+            192.168.0.0/16,
+            198.18.0.0/15,
+            198.51.100.0/24,
+            203.0.113.0/24,
+            224.0.0.0/4,
+            240.0.0.0/4
+          } drop
+
+        # HAOS -> DNS, HTTP, HTTPS
+        iifname "eth2" oifname "eth0" \
+          ip saddr 10.30.0.20 \
+          meta l4proto { tcp, udp } th dport 53 accept
+
+        iifname "eth2" oifname "eth0" \
+          ip saddr 10.30.0.20 \
+          tcp dport { 80, 443 } accept
+
+        iifname "eth2" oifname "eth0" \
+          ip saddr 10.30.0.20 \
+          udp dport 443 accept
+      }
+    '';
+  };
+  networking.nftables.tables."haos-nat" = {
+    family = "ip";
+    content = ''
+      chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+
+        oifname "eth0" ip saddr 10.30.0.20 masquerade
       }
     '';
   };
