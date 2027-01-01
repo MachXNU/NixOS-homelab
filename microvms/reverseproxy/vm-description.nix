@@ -23,6 +23,13 @@
           id = "vm-proxy-fw";
           mac = "02:00:00:00:03:02";
         }
+
+        # Management interface
+        {
+          type = "tap";
+          id = "vm-proxy-mgmt";
+          mac = "02:00:00:00:03:03";
+        }
       ];
     };
   };

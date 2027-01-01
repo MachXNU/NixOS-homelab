@@ -16,5 +16,11 @@
       matchConfig.Name = "vm-proxy-fw";
       networkConfig.Bridge = "br-proxy";
     };
+
+    # Reverse proxy to management.
+    "48-proxy-mgmt" = {
+      matchConfig.Name = "vm-proxy-mgmt";
+      networkConfig.Bridge = "br-mgmt";
+    };
   };
 }

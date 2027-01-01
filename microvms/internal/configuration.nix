@@ -39,11 +39,36 @@
     };
   };
 
+  services.coredns = {
+    enable = true;
+
+    config = ''
+      .:53 {
+        bind 10.30.0.10
+
+        hosts {
+          192.168.200.3 homeassistant.home.arpa
+          fallthrough
+        }
+
+        forward . 192.168.200.1
+        cache 300
+        errors
+      }
+    '';
+  };
+
+  networking.firewall.interfaces.eth0 = {
+    allowedUDPPorts = [ 53 ];
+    allowedTCPPorts = [ 53 ];
+  };
+
   environment.systemPackages = with pkgs; [
     iproute2
     nftables
     tcpdump
     curl
+    dig
   ];
 
   users.users.root = {

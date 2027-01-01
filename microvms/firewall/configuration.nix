@@ -18,6 +18,18 @@
 
         ct state established,related accept
 
+        # WireGuard clients -> CoreDNS
+        iifname "wg0" oifname "enp0s6" \
+          ip saddr 10.60.0.0/24 \
+          ip daddr 10.30.0.10 \
+          meta l4proto { tcp, udp } th dport 53 accept
+
+        # Internal CoreDNS -> upstream DNS
+        iifname "enp0s6" oifname "enp0s4" \
+          ip saddr 10.30.0.10 \
+          ip daddr 192.168.200.1 \
+          meta l4proto { tcp, udp } th dport 53 accept
+
         # Home Assistant -> Matter devices on IoT network
         iifname "enp0s6" oifname "enp0s8" \
           ip6 saddr fdf5:6482:d25d:30::/64 \
@@ -74,6 +86,12 @@
           ip saddr 10.60.0.2 \
           ip daddr 10.30.0.20 \
           tcp dport 80 accept
+
+        # WireGuard -> reverse proxy
+        iifname "wg0" oifname "enp0s4" \
+          ip saddr 10.60.0.2 \
+          ip daddr 192.168.200.3 \
+          tcp dport { 80, 443 } accept
         
         # Re-add only for adding Matter devices with phone
         # iifname "enp0s8" oifname "enp0s6" \
@@ -89,7 +107,8 @@
       chain postrouting {
         type nat hook postrouting priority srcnat; policy accept;
 
-        oifname "enp0s4" ip saddr 10.30.0.20 masquerade
+        # Internal CoreDNS and HAOS -> WAN
+        oifname "enp0s4" ip saddr { 10.30.0.10, 10.30.0.20 } masquerade
       }
     '';
   };
@@ -230,6 +249,7 @@
     nftables
     tcpdump
     wireguard-tools
+    dig
   ];
 
   users.users.root = {

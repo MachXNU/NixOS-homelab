@@ -37,11 +37,25 @@
       address = [ "10.70.0.2/30" ];
 
       routes = [
+        # Traefik → Home Assistant
         {
           Destination = "10.30.0.20/32";
           Gateway = "10.70.0.1";
         }
+        # Traefik → WireGuard clients (return traffic)
+        {
+          Destination = "10.60.0.0/24";
+          Gateway = "10.70.0.1";
+        }
       ];
+    };
+
+    "30-mgmt" = {
+      matchConfig.MACAddress = "02:00:00:00:03:03";
+
+      networkConfig = {
+        Address = [ "10.40.0.4/24" ];
+      };
     };
   };
 
