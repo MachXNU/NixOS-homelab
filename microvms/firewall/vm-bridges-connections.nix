@@ -29,12 +29,6 @@
       networkConfig.Bridge = "br-mgmt";
     };
 
-    # Firewall VPN transit.
-    "43-fw-vpn" = {
-      matchConfig.Name = "vm-fw-vpn";
-      networkConfig.Bridge = "br-vpn";
-    };
-
     # Firewall IoT
     "44-fw-iot" = {
       matchConfig.Name = "vm-fw-iot";

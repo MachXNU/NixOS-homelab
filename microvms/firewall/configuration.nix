@@ -19,7 +19,7 @@
         ct state established,related accept
 
         # Home Assistant -> Matter devices on IoT network
-        iifname "eth2" oifname "eth5" \
+        iifname "eth2" oifname "eth4" \
           ip6 saddr fdf5:6482:d25d:30::/64 \
           ip6 daddr fdf5:6482:d25d:60::/64 \
           meta l4proto { tcp, udp } th dport 5540 accept
@@ -31,7 +31,7 @@
           tcp dport 80 accept
 
         # Existing reverseproxy -> HAOS
-        iifname "eth6" oifname "eth2" \
+        iifname "eth5" oifname "eth2" \
           ip saddr 10.70.0.2 \
           ip daddr 10.30.0.20 \
           tcp dport 80 accept
@@ -68,11 +68,12 @@
         iifname "eth2" oifname "eth0" \
           ip saddr 10.30.0.20 \
           udp dport 443 accept
-
-        iifname "eth5" oifname "eth2" \
-          ip saddr 192.168.60.0/24 \
-          ip daddr 10.30.0.20 \
-          tcp dport 80 accept
+        
+        # Re-add only for adding Matter devices with phone
+        # iifname "eth4" oifname "eth2" \
+        #   ip saddr 192.168.60.0/24 \
+        #   ip daddr 10.30.0.20 \
+        #   tcp dport 80 accept
       }
     '';
   };
@@ -140,15 +141,6 @@
       ];
     };
 
-    # WireGuard transit
-    "50-vpn" = {
-      matchConfig.MACAddress = "02:00:00:00:01:05";
-
-      networkConfig.Address = [
-        "10.50.0.1/29"
-      ];
-    };
-
     "60-iot" = {
       matchConfig.MACAddress = "02:00:00:00:01:06";
 
@@ -192,7 +184,7 @@
       server = {
         allow-interfaces = [
           "eth2"
-          "eth5"
+          "eth4"
         ];
         use-ipv4 = false;
         use-ipv6 = true;
@@ -206,7 +198,7 @@
 
   networking.firewall.interfaces = {
     eth2.allowedUDPPorts = [ 5353 ];
-    eth5.allowedUDPPorts = [
+    eth4.allowedUDPPorts = [
       67
       5353
     ];

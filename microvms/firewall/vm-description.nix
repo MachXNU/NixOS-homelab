@@ -32,11 +32,6 @@
         }
         {
           type = "tap";
-          id = "vm-fw-vpn";
-          mac = "02:00:00:00:01:05";
-        }
-        {
-          type = "tap";
           id = "vm-fw-iot";
           mac = "02:00:00:00:01:06";
         }
