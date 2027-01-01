@@ -19,25 +19,25 @@
         ct state established,related accept
 
         # Home Assistant -> Matter devices on IoT network
-        iifname "eth2" oifname "eth4" \
+        iifname "enp0s6" oifname "enp0s8" \
           ip6 saddr fdf5:6482:d25d:30::/64 \
           ip6 daddr fdf5:6482:d25d:60::/64 \
           meta l4proto { tcp, udp } th dport 5540 accept
 
         # Existing HOME client -> HAOS
-        iifname "eth0" oifname "eth2" \
+        iifname "enp0s4" oifname "enp0s6" \
           ip saddr 192.168.200.217 \
           ip daddr 10.30.0.20 \
           tcp dport 80 accept
 
         # Existing reverseproxy -> HAOS
-        iifname "eth5" oifname "eth2" \
+        iifname "enp0s9" oifname "enp0s6" \
           ip saddr 10.70.0.2 \
           ip daddr 10.30.0.20 \
           tcp dport 80 accept
 
         # HAOS -> public internet only
-        iifname "eth2" oifname "eth0" \
+        iifname "enp0s6" oifname "enp0s4" \
           ip saddr 10.30.0.20 \
           ip daddr {
             0.0.0.0/8,
@@ -57,20 +57,26 @@
           } drop
 
         # HAOS -> DNS, HTTP, HTTPS
-        iifname "eth2" oifname "eth0" \
+        iifname "enp0s6" oifname "enp0s4" \
           ip saddr 10.30.0.20 \
           meta l4proto { tcp, udp } th dport 53 accept
 
-        iifname "eth2" oifname "eth0" \
+        iifname "enp0s6" oifname "enp0s4" \
           ip saddr 10.30.0.20 \
           tcp dport { 80, 443 } accept
 
-        iifname "eth2" oifname "eth0" \
+        iifname "enp0s6" oifname "enp0s4" \
           ip saddr 10.30.0.20 \
           udp dport 443 accept
+
+        # WireGuard iPhone -> Home Assistant
+        iifname "wg0" oifname "enp0s6" \
+          ip saddr 10.60.0.2 \
+          ip daddr 10.30.0.20 \
+          tcp dport 80 accept
         
         # Re-add only for adding Matter devices with phone
-        # iifname "eth4" oifname "eth2" \
+        # iifname "enp0s8" oifname "enp0s6" \
         #   ip saddr 192.168.60.0/24 \
         #   ip daddr 10.30.0.20 \
         #   tcp dport 80 accept
@@ -83,7 +89,7 @@
       chain postrouting {
         type nat hook postrouting priority srcnat; policy accept;
 
-        oifname "eth0" ip saddr 10.30.0.20 masquerade
+        oifname "enp0s4" ip saddr 10.30.0.20 masquerade
       }
     '';
   };
@@ -183,8 +189,8 @@
     settings = {
       server = {
         allow-interfaces = [
-          "eth2"
-          "eth4"
+          "enp0s6"
+          "enp0s8"
         ];
         use-ipv4 = false;
         use-ipv6 = true;
@@ -196,9 +202,24 @@
     };
   };
 
+  networking.wireguard.interfaces.wg0 = {
+    ips = [ "10.60.0.1/24" ];
+    listenPort = 51820;
+    privateKeyFile = "/run/wireguard-key/private-key";
+
+    peers = [
+      {
+        # iPhone
+        publicKey = "gYfAF9TFc4mTfo8irvkmRGbaPamG/WnXFzFyKQR3yFo=";
+        allowedIPs = [ "10.60.0.2/32" ];
+      }
+    ];
+  };
+
   networking.firewall.interfaces = {
-    eth2.allowedUDPPorts = [ 5353 ];
-    eth4.allowedUDPPorts = [
+    enp0s4.allowedUDPPorts = [ 51820 ];
+    enp0s6.allowedUDPPorts = [ 5353 ];
+    enp0s8.allowedUDPPorts = [
       67
       5353
     ];
@@ -208,6 +229,7 @@
     iproute2
     nftables
     tcpdump
+    wireguard-tools
   ];
 
   users.users.root = {

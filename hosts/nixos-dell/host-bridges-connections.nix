@@ -35,6 +35,11 @@
       networkConfig.ConfigureWithoutCarrier = true;
     };
 
+    "60-br-iot" = {
+      matchConfig.Name = "br-iot";
+      networkConfig.ConfigureWithoutCarrier = true;
+    };
+
     "70-br-proxy" = {
       matchConfig.Name = "br-proxy";
       networkConfig.ConfigureWithoutCarrier = true;

@@ -23,4 +23,8 @@ in
     publicKeys = [ nixos-dell ];
     armor = true;
   };
+  "wireguard/private-key.age" = {
+    publicKeys = [ nixos-dell ];
+    armor = true;
+  };
 }

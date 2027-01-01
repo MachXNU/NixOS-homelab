@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  hostConfig = config;
+in
 {
   microvm.vms.firewall = {
     config = {
@@ -39,6 +43,14 @@
           type = "tap";
           id = "vm-fw-proxy";
           mac = "02:00:00:00:01:07";
+        }
+      ];
+      microvm.shares = [
+        {
+          source = "/run/wireguard-secrets";
+          mountPoint = "/run/wireguard-key";
+          tag = "wireguard-key";
+          proto = "virtiofs";
         }
       ];
     };
