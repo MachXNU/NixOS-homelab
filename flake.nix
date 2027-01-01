@@ -28,6 +28,7 @@
     inputs@{
       self,
       nixpkgs,
+      agenix,
       home-manager,
       microvm,
       haos,
@@ -68,8 +69,7 @@
               home-manager.extraSpecialArgs = {
                 nix-podman-stacks = inputs.nix-podman-stacks;
                 nvf = inputs.nvf;
-                agenix = inputs.agenix;
-                inherit hostname;
+                inherit hostname agenix;
               };
 
               home-manager.users.admin = import ./home-manager/home.nix;
@@ -77,6 +77,7 @@
 
             microvm.nixosModules.host
             haos.nixosModules.default
+            agenix.nixosModules.default
           ];
         };
 

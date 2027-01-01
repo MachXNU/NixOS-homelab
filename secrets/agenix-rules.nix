@@ -19,4 +19,8 @@ in
     publicKeys = [ nixos-dell-admin ];
     armor = true;
   };
+  "networking/NixOS-IoT-password.age" = {
+    publicKeys = [ nixos-dell ];
+    armor = true;
+  };
 }

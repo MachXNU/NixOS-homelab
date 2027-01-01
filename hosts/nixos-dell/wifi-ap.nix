@@ -1,4 +1,4 @@
-_:
+{ config, ... }:
 
 let
   ssid = "NixOS IoT";
@@ -21,7 +21,7 @@ in
 
         authentication = {
           mode = "wpa2-sha256";
-          wpaPassword = "WCBBB47BuT8dDRdP";
+          wpaPasswordFile = config.age.secrets.wifi-ap-password.path;
         };
       };
     };
