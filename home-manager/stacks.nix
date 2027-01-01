@@ -24,6 +24,20 @@
     stacks = {
       homepage.enable = true;
 
+      ddns-updater = {
+        enable = true;
+        settings = [
+          {
+            provider = "noip";
+            domain = "prestuz.ddns.net";
+            username = "jxw6t26";
+            password = "{{ file.Read `${config.age.secrets.ddnsupdater-noip-password.path}` | strings.TrimSpace }}";
+            ip_version = "ipv4";
+            ipv6_suffix = "";
+          }
+        ];
+      };
+
       lldap = {
         enable = true;
         baseDn = "DC=nixhomelab,DC=com";

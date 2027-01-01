@@ -27,4 +27,8 @@ in
     publicKeys = [ nixos-dell ];
     armor = true;
   };
+  "ddns-updater/noip-password.age" = {
+    publicKeys = [ nixos-dell-admin ];
+    armor = true;
+  };
 }
