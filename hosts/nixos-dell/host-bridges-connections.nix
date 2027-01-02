@@ -44,5 +44,10 @@
       matchConfig.Name = "br-proxy";
       networkConfig.ConfigureWithoutCarrier = true;
     };
+
+    "80-br-monitoring" = {
+      matchConfig.Name = "br-monitoring";
+      networkConfig.ConfigureWithoutCarrier = true;
+    };
   };
 }

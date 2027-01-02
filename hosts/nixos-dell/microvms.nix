@@ -12,11 +12,15 @@
 
     ../../microvms/reverseproxy/vm-description.nix
     ../../microvms/reverseproxy/vm-bridges-connections.nix
+
+    ../../microvms/monitoring/vm-description.nix
+    ../../microvms/monitoring/vm-bridges-connections.nix
   ];
 
   microvm.autostart = [
     "firewall"
     "internal"
     "reverseproxy"
+    "monitoring"
   ];
 }
