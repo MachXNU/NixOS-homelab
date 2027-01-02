@@ -1,6 +1,11 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ./prometheus.nix
+    ./loki.nix
+  ];
+
   networking.hostName = "monitoring";
 
   networking.useNetworkd = true;

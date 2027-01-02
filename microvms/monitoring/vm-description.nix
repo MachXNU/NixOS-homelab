@@ -21,6 +21,26 @@
           mac = "02:00:00:00:05:02";
         }
       ];
+
+      microvm.shares = [
+        {
+          proto = "virtiofs";
+          tag = "prometheus-data";
+          source = "/drives/local/monitoring/prometheus";
+          mountPoint = "/var/lib/prometheus2";
+        }
+        {
+          proto = "virtiofs";
+          tag = "loki-data";
+          source = "/drives/local/monitoring/loki";
+          mountPoint = "/var/lib/loki";
+        }
+      ];
     };
   };
+
+  systemd.tmpfiles.rules = [
+    "d /drives/local/monitoring/prometheus 0750 255 255 - -"
+    "d /drives/local/monitoring/loki 0750 2560 2560 - -"
+  ];
 }
