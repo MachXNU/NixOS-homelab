@@ -81,15 +81,15 @@
           ip saddr 10.30.0.20 \
           udp dport 443 accept
 
-        # WireGuard iPhone -> Home Assistant
+        # WireGuard -> Home Assistant
         iifname "wg0" oifname "enp0s6" \
-          ip saddr 10.60.0.2 \
+          ip saddr 10.60.0.0/24 \
           ip daddr 10.30.0.20 \
           tcp dport 80 accept
 
-        # WireGuard -> reverse proxy
+        # WireGuard reverse proxy
         iifname "wg0" oifname "enp0s4" \
-          ip saddr 10.60.0.2 \
+          ip saddr 10.60.0.0/24 \
           ip daddr 192.168.200.3 \
           tcp dport { 80, 443 } accept
         
@@ -227,10 +227,15 @@
     privateKeyFile = "/run/wireguard-key/private-key";
 
     peers = [
+      # iPhone
       {
-        # iPhone
         publicKey = "gYfAF9TFc4mTfo8irvkmRGbaPamG/WnXFzFyKQR3yFo=";
         allowedIPs = [ "10.60.0.2/32" ];
+      }
+      # Aurora J604
+      {
+        publicKey = "bl4Lv/Pn+6hRbPI+6Ibt7pg30dNORsC+FUrmXLNc3lU=";
+        allowedIPs = [ "10.60.0.3/32" ];
       }
     ];
   };
