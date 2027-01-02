@@ -4,6 +4,7 @@
   imports = [
     ./prometheus.nix
     ./loki.nix
+    ./grafana.nix
   ];
 
   networking.hostName = "monitoring";
@@ -51,6 +52,8 @@
     password = "root";
     hashedPassword = null;
   };
+
+  users.groups.grafana.gid = 196;
 
   services.openssh = {
     enable = true;

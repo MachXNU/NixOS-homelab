@@ -31,4 +31,8 @@ in
     publicKeys = [ nixos-dell-admin ];
     armor = true;
   };
+  "monitoring/grafana-secret-key.age" = {
+    publicKeys = [ nixos-dell ];
+    armor = true;
+  };
 }

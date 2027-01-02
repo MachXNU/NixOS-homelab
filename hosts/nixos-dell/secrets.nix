@@ -6,5 +6,13 @@ _: {
       path = "/run/wireguard-secrets/private-key";
       symlink = false;
     };
+    grafana-secret-key = {
+      file = ../../secrets/monitoring/grafana-secret-key.age;
+      path = "/run/grafana-secrets/secret-key";
+      symlink = false;
+      owner = "root";
+      group = "grafana-secrets";
+      mode = "0440";
+    };
   };
 }
